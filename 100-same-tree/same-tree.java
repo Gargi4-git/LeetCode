@@ -1,0 +1,25 @@
+
+class Solution {
+
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+
+        // Both nodes are null
+        if (p == null && q == null) {
+            return true;
+        }
+
+        // Only one node is null
+        if (p == null || q == null) {
+            return false;
+        }
+
+        // Node values are different
+        if (p.val != q.val) {
+            return false;
+        }
+
+        // Compare left and right subtrees
+        return isSameTree(p.left, q.left) &&
+               isSameTree(p.right, q.right);
+    }
+}
