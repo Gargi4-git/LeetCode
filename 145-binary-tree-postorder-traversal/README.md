@@ -1,4 +1,4 @@
-<h1>145 - Binary Tree Postorder Traversal</h1><h2>Difficulty: Easy - <a href="https://leetcode.com/problems/binary-tree-postorder-traversal/">binary-tree-postorder-traversal</a></h2><p>Given the <code>root</code> of a&nbsp;binary tree, return <em>the postorder traversal of its nodes&#39; values</em>.</p>
+<h2><a href="https://leetcode.com/problems/binary-tree-postorder-traversal">Binary Tree Postorder Traversal</a></h2> <img src='https://img.shields.io/badge/Difficulty-Easy-brightgreen' alt='Difficulty: Easy' /><hr><p>Given the <code>root</code> of a&nbsp;binary tree, return <em>the postorder traversal of its nodes&#39; values</em>.</p>
 
 <p>&nbsp;</p>
 <p><strong class="example">Example 1:</strong></p>
