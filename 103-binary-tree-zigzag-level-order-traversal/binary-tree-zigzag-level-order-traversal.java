@@ -1,44 +1,50 @@
+
+import java.util.*;
+
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
 
-        List<List<Integer>> result = new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
 
         if (root == null)
-            return result;
+            return ans;
 
-        Queue<TreeNode> queue = new LinkedList<>();
-        queue.add(root);
+        Queue<TreeNode> q = new LinkedList<>();
+
+        q.offer(root);
 
         boolean leftToRight = true;
 
-        while (!queue.isEmpty()) {
+        while (!q.isEmpty()) {
 
-            int size = queue.size();
+            int size = q.size();
 
             List<Integer> level = new ArrayList<>();
 
             for (int i = 0; i < size; i++) {
 
-                TreeNode current = queue.poll();
+                TreeNode curr = q.poll();
 
-                level.add(current.val);
+                level.add(curr.val);
 
-                if (current.left != null)
-                    queue.add(current.left);
+                if (curr.left != null)
+                    q.offer(curr.left);
 
-                if (current.right != null)
-                    queue.add(current.right);
+                if (curr.right != null)
+                    q.offer(curr.right);
             }
 
+            // Reverse alternate levels
             if (!leftToRight) {
                 Collections.reverse(level);
             }
 
-            result.add(level);
+            ans.add(level);
 
+            // Change direction
             leftToRight = !leftToRight;
         }
 
-        return result;
+        return ans;
     }
 }
