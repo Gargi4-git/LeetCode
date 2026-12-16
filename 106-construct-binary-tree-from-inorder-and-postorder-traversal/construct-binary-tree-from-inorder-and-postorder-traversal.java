@@ -1,45 +1,36 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+
 class Solution {
+
     int postIndex;
+
     public TreeNode buildTree(int[] inorder, int[] postorder) {
+
         postIndex = postorder.length - 1;
-        return build(inorder, postorder, 0, inorder.length - 1);
+
+        return solve(inorder, postorder, 0, inorder.length - 1);
     }
-    public TreeNode build(int[] inorder, int[] postorder, int left, int right){
-        if(left>right)
+
+    private TreeNode solve(int[] inorder, int[] postorder,
+                           int start, int end) {
+
+        if (start > end)
             return null;
 
-        int rootValue = postorder[postIndex--];
-        TreeNode root = new TreeNode(rootValue);
-        int index = find(inorder, rootValue);
+        int rootVal = postorder[postIndex];
+        postIndex--;
 
-        root.right = build(inorder,postorder, index+1, right);
-        root.left = build(inorder, postorder, left, index-1);
+        TreeNode root = new TreeNode(rootVal);
+
+        int mid = start;
+
+        while (inorder[mid] != rootVal) {
+            mid++;
+        }
+
+        root.right = solve(inorder, postorder, mid + 1, end);
+
+        root.left = solve(inorder, postorder, start, mid - 1);
 
         return root;
     }
-     public int find(int[] inorder, int value) {
-
-        for (int i = 0; i < inorder.length; i++) {
-            if (inorder[i] == value)
-                return i;
-        }
-
-        return -1;
-    }
-
 }
